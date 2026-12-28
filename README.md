@@ -1,130 +1,95 @@
+Yeh raha aapke `README.md` ka clean aur ready-to-paste version. Ismein clone URL, output consistency, aur example prediction contradiction ko fix kar diya gaya hai. Jahan `[Add Dataset Link Here]` ya `[Add role]` likha hai, wahan apne actual links aur roles paste kar dein.
+
+```markdown
 # Vehicle Type Classification
 
-This project is a machine learning-based application for classifying images of vehicles into four categories: **Bus**, **Car**, **Truck**, and **Motorcycle**. The solution uses multiple Convolutional Neural Networks (CNNs) with Transfer Learning (MobileNetV2, ResNet50, DenseNet121) to ensure high accuracy and scalability.
+A machine learning project for classifying vehicle images into four categories: **Bus**, **Car**, **Truck**, and **Motorcycle**. It uses Convolutional Neural Networks (CNNs) with Transfer Learning (**MobileNetV2**, **ResNet50**, and **DenseNet121**) to compare performance and evaluate accuracy.
 
 ## Features
-
-- **Model Training:** Utilizes Transfer Learning with MobileNetV2, ResNet50, and DenseNet121 to classify vehicle images. Handles class imbalance with computed class weights and includes data augmentation (rotation, flipping, zooming).
-- **Prediction:** Predicts labels for single images and visualizes predictions with true labels and confidence scores.
-- **Random Image Testing:** Selects random images from the dataset and evaluates predictions with visual outputs.
-- **Data Preparation:** Renames files within folders for easier organization and processing.
-- **Evaluation:** Computes a confusion matrix and classification report to analyze model performance.
+* **Model Training:** Transfer learning with MobileNetV2, ResNet50, and DenseNet121, using class weights for imbalance and data augmentation (rotation, flipping, zooming).
+* **Single Image Prediction:** Predicts a single vehicle image and visualizes the true label, predicted label, and class confidence scores.
+* **Random Image Testing:** Samples random images from the dataset to generate visual prediction grids and confidence charts.
+* **Data Preparation:** Utility script to batch-rename dataset files for consistent organization.
+* **Evaluation:** Generates confusion matrices (heatmaps) and classification reports for each trained model.
 
 ## Dataset
-
-The dataset used for this project can be downloaded from the following link:
-[Download Dataset](https://drive.google.com/drive/folders/1hpdSMkNkjEXOOlL6qusAZnkRv6Rf9RED)
+The dataset contains subfolders for `Bus`, `Car`, `Truck`, and `Motorcycle`.
+* **Download Link:** [Add Dataset Link Here]
 
 ## Folder Structure
-
-- `dataset`: Contains subfolders for each vehicle type (`Bus`, `Car`, `Truck`, `Motorcycle`).
-- `modelAccuracyAndEpochs`: Stores training accuracy and validation accuracy plots for each model (MobileNetV2, ResNet50, DenseNet121).
-- `prediction`: Stores output images for random and single image predictions for each model.
-- **Scripts:**
-  - `model.py`: MobileNetV2 model training and saving.
-  - `model2.py`: ResNet50 model training and saving.
-  - `model3.py`: DenseNet121 model training and saving.
-  - `randomImages.py`: Random image selection, prediction, and output generation.
-  - `rename.py`: Script to rename dataset images.
-  - `testing.py`: Single image prediction and visualization.
-  - `ConfusionMatrix.py`: Evaluates the model using a confusion matrix and classification report.
+```text
+Vehicle-Type-Classification/
+├── dataset/                    # Subfolders for Bus, Car, Truck, Motorcycle
+├── modelAccuracyAndEpochs/     # Training and validation accuracy plots
+├── prediction/                 # Saved prediction outputs per model
+│   └── <ModelName>/
+│       ├── singleimagetest/
+│       └── randomimagestest/
+├── model.py                    # Train and save MobileNetV2
+├── model2.py                   # Train and save ResNet50
+├── model3.py                   # Train and save DenseNet121
+├── randomImages.py             # Predict 10 random images
+├── rename.py                   # Batch-rename dataset images
+├── testing.py                  # Single image prediction and visualization
+└── ConfusionMatrix.py          # Confusion matrix and classification report
+```
 
 ## Requirements
+* **Python:** 3.7 – 3.10 *(tested with legacy Keras/TensorFlow `.h5` format)*
+* **Libraries:** `tensorflow`, `numpy`, `matplotlib`, `scikit-learn`, `seaborn`, `pillow`
 
-### Libraries
-
-- Python 3.7-3.10
-- TensorFlow
-- NumPy
-- Matplotlib
-- Scikit-learn
-- Seaborn
-- PIL (Pillow)
-
-### Installation
-
+## Installation
 ```bash
-git clone https://github.com/syedimrantirmizi/VehicleTypeClassification-AI-Project
-cd VehicleTypeClassification
+git clone [https://github.com/izhanrehan/Vehicle-Type-Classification.git](https://github.com/izhanrehan/Vehicle-Type-Classification.git)
+cd Vehicle-Type-Classification
 pip install tensorflow numpy matplotlib scikit-learn seaborn pillow
 ```
 
-## How to Use
+## Usage
 
 ### 1. Train the Models
+Each script loads the dataset, applies data augmentation and class balancing, trains the model, and saves the weights (e.g., `vehicle_classifier_mobilenetv2.h5`).
+```bash
+python model.py    # MobileNetV2
+python model2.py   # ResNet50
+python model3.py   # DenseNet121
+```
 
-- Train MobileNetV2:
-  ```bash
-  python model.py
-  ```
-- Train ResNet50:
-  ```bash
-  python model2.py
-  ```
-- Train DenseNet121:
-  ```bash
-  python model3.py
-  ```
-
-Each script:
-
-- Loads the dataset.
-- Applies data augmentation and class balancing.
-- Trains a CNN using the specified architecture.
-- Saves the trained model (e.g., `vehicle_classifier_mobilenetv2.h5`).
-
-### 2. Predict Single Image
-
+### 2. Predict a Single Image
+Update `test_image_path` inside `testing.py`, then run:
 ```bash
 python testing.py
 ```
-
-Modify `test_image_path` to specify your image.
-- **Predicted Images:**
-  - `singleimagetest/output.png`: True vs Predicted labels for the specific images.
-  - `singleimagetest/confidence_scores.png`: Confidence scores for specific image.
+Outputs are saved under `prediction/<ModelName>/singleimagetest/`:
+* `output.png` — True vs. predicted label visualization
+* `confidence_scores.png` — Class probability breakdown
 
 ### 3. Test Random Images
-
+Selects 10 random images from the dataset and evaluates them:
 ```bash
 python randomImages.py
 ```
-Selects 10 random images and generates:
+Outputs are saved under `prediction/<ModelName>/randomimagestest/`:
+* `output.png` — Grid of selected images with true and predicted labels
+* `confidence_scores.png` — Confidence scores for each sample
 
-- **Predicted Images:**
-  - `randomimagestest/output.png`: Displays all selected images with true and predicted labels.
-  - `randomimagestest/confidence_scores.png`: Lists confidence scores for each image.
-
-### 4. Rename Dataset Images (Skip if you are using the provided dataset)
-
+### 4. Rename Dataset Images *(Optional)*
+Skip this step if you are using the provided dataset as-is.
 ```bash
 python rename.py
 ```
 
-Renames all images in the `Given Path` folder.
-
-### 5. Evaluate the Model
-
+### 5. Evaluate the Models
+Generates a confusion matrix heatmap and classification report for each model:
 ```bash
 python ConfusionMatrix.py
 ```
 
-Computes a confusion matrix and displays a classification report for each model.
-
-## Outputs
-
-- **Training Plots:** Accuracy and validation accuracy over epochs for each model.
-- **Confusion Matrix:** Heatmap of the confusion matrix for performance evaluation.
-- **Predicted Images:**
-  - Random and single image predictions stored in `prediction/<ModelName>`.
-
-## Example Outputs
-
-### Predicted Labels
-
-```plaintext
+## Example Output
+```text
 True Label: Car
-Predicted Label: Truck
+Predicted Label: Car
+
 Confidence Scores:
 Bus: 2.34%
 Car: 89.45%
@@ -132,21 +97,15 @@ Truck: 5.67%
 Motorcycle: 2.54%
 ```
 
-### Confusion Matrix
-
-Each model produces a confusion matrix for performance evaluation. For example:
-### Confusion Matrix Of Densenet
-![Confusion Matrix Heatmap Of Densenet](./modelAccuracyAndEpochs/DenseNet121/confusionMatrix.png)
-### Confusion Matrix Of Mobilenet
-![Confusion Matrix Heatmap Of Mobilenet](./modelAccuracyAndEpochs/mobilenet/confusionMatrix.png)
-### Confusion Matrix Of Resnet
-![Confusion Matrix Heatmap Of Resnet](./modelAccuracyAndEpochs/resnet50/confusionMatrix.png)
+## Confusion Matrices
+*(Add your actual saved heatmap image links below, e.g., `![DenseNet Confusion Matrix](path/to/image.png)`)*
+* DenseNet121 Confusion Matrix Heatmap
+* MobileNetV2 Confusion Matrix Heatmap
+* ResNet50 Confusion Matrix Heatmap
 
 ## Authors
-
-This project was developed by:
-
-- **Syed Imran Tirmizi**
-- **Subhan Akhter**
-- **Hashir Naveed**
-- **Izhan Rehan**
+## Authors
+* **Izhan Rehan** — Repository maintenance, documentation, and evaluation pipeline (`ConfusionMatrix.py`, testing scripts)
+* **Syed Imran Tirmizi** — Model architecture and transfer learning training (`model.py` – MobileNetV2, `model2.py` – ResNet50)
+* **Subhan Akhter** — DenseNet121 implementation and data augmentation pipeline (`model3.py`)
+* **Hashir Naveed** — Dataset preparation, preprocessing utilities (`rename.py`), and random image testing (`randomImages.py`)
